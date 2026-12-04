@@ -88,9 +88,21 @@ It is easier for us to fix something we can see breaking. If someone has to volu
 
 Take a look at [this article](https://opensource.guide/how-to-contribute/#communicating-effectively) for more information.
 
+## Tidelift Subscription
+
+Serenity BDD is available as part of the Tidelift Subscription.
+
+Tidelift helps organizations use Serenity BDD with confidence by providing
+enterprise-grade security updates, maintenance assurances and compliance
+guidance.  
+
+Learn more at: https://tidelift.com/subscription/pkg/maven-net.serenity-bdd
+
 ## Security contact information
 
-To report a security vulnerability, please follow our [security policy](SECURITY.md).
+To report a security vulnerability, please use the
+[Tidelift security contact](https://tidelift.com/security).
+Tidelift will coordinate the fix and disclosure.
 
 ## Need Commercial Support?
 

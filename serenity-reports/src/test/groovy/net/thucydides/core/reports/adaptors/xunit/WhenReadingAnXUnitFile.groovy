@@ -103,4 +103,25 @@ class WhenReadingAnXUnitFile extends Specification {
         then:
             thrown(CouldNotReadXUnitFileException)
     }
+
+    def "should refuse to load an xUnit file that declares a DOCTYPE with external entities"() {
+        given:
+            def secret = File.createTempFile("secret", ".txt")
+            secret.text = "TOP-SECRET"
+            def xunitFile = File.createTempFile("xxe", ".xml")
+            xunitFile.text = """<?xml version="1.0"?>
+<!DOCTYPE testsuite [ <!ENTITY xxe SYSTEM "${secret.toURI()}"> ]>
+<testsuite name="aTestSuite" tests="1">
+    <testcase classname="SomeTestClass" name="should_do_something" time="1.0">
+        <system-out>&xxe;</system-out>
+    </testcase>
+</testsuite>"""
+        when:
+            new BasicXUnitLoader().loadFrom(xunitFile)
+        then:
+            thrown(CouldNotReadXUnitFileException)
+        cleanup:
+            secret.delete()
+            xunitFile.delete()
+    }
 }

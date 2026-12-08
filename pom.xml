@@ -44,35 +44,35 @@
         <groovy.version>4.0.29</groovy.version>
         <spock.version>2.4-M1-groovy-4.0</spock.version>
         <byte-buddy.version>1.18.5</byte-buddy.version>
-        <guava.version>33.7.2-jre</guava.version>
+        <guava.version>33.8.0-jre</guava.version>
         <hamcrest.version>2.2</hamcrest.version>
-        <slf4j.version>2.0.17</slf4j.version>
-        <cucumber.version>8.0.4</cucumber.version>
-        <gson.version>2.14.0</gson.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <cucumber.version>8.1.0</cucumber.version>
+        <gson.version>2.15.0</gson.version>
         <junit5.version>6.1.3</junit5.version>
         <mockito.version>3.3.3</mockito.version>
         <assertj.version>3.27.7</assertj.version>
         <opentest.version>1.3.0</opentest.version>
         <commons.csv.version>1.14.1</commons.csv.version>
-        <commons.lang.version>3.20.0</commons.lang.version>
+        <commons.lang.version>3.22.0</commons.lang.version>
         <commons.io.version>2.22.0</commons.io.version>
         <commons.text.version>1.15.0</commons.text.version>
         <commons.beanutils.version>1.11.0</commons.beanutils.version>
         <commons.collections.version>4.4</commons.collections.version>
         <commons.compress.version>1.28.0</commons.compress.version>
-        <commons.net.version>3.12.0</commons.net.version>
-        <commons.codec.version>1.22.0</commons.codec.version>
+        <commons.net.version>3.13.0</commons.net.version>
+        <commons.codec.version>1.23.0</commons.codec.version>
         <freemarker.version>2.3.35</freemarker.version>
         <selenium.version>4.52.0</selenium.version>
-        <htmlunit.driver.version>4.51.0</htmlunit.driver.version>
-        <jsonassert.version>1.5.1</jsonassert.version>
+        <htmlunit.driver.version>4.54.0</htmlunit.driver.version>
+        <jsonassert.version>1.5.3</jsonassert.version>
         <jsoup.version>1.21.2</jsoup.version>
-        <joda-time.version>2.14.0</joda-time.version>
+        <joda-time.version>2.15.1</joda-time.version>
         <xstream.version>1.4.21</xstream.version>
         <opencsv.version>5.12.0</opencsv.version>
-        <typesafe.version>1.4.5</typesafe.version>
+        <typesafe.version>1.4.10</typesafe.version>
         <imgscalr.version>4.2</imgscalr.version>
-        <awaitility.version>4.3.0</awaitility.version>
+        <awaitility.version>4.4.0</awaitility.version>
         <appium.version>10.1.1</appium.version>
         <fluentlenium.version>0.10.2</fluentlenium.version>
         <htmlunit.version>4.20.0</htmlunit.version>
@@ -81,20 +81,20 @@
         <spring.version>6.2.11</spring.version>
         <spring.boot.version>3.5.0</spring.boot.version>
         <jna.version>5.17.0</jna.version>
-        <jimfs.version>1.3.1</jimfs.version>
+        <jimfs.version>1.3.2</jimfs.version>
         <jbehave.version>4.8.3</jbehave.version>
         <ant.version>1.10.12</ant.version>
         <restassured.version>6.3.0</restassured.version>
         <wiremock.version>4.0.0-beta.34</wiremock.version>
-        <thymeleaf.version>3.1.5.RELEASE</thymeleaf.version>
-        <javassist.version>3.30.2-GA</javassist.version>
-        <jackson.version>2.21.7</jackson.version>
+        <thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
+        <javassist.version>3.33.0-GA</javassist.version>
+        <jackson.version>2.23.0</jackson.version>
         <xchart.version>3.5.2</xchart.version>
         <ehcache.version>3.11.1</ehcache.version>
         <!-- Kotlin config -->
         <kotlin.version>2.3.0</kotlin.version>
         <kotlin.compiler.jvmTarget>17</kotlin.compiler.jvmTarget>
-        <jna-platform.version>5.18.1</jna-platform.version>
+        <jna-platform.version>5.19.1</jna-platform.version>
     </properties>
     <dependencyManagement>
         <dependencies>

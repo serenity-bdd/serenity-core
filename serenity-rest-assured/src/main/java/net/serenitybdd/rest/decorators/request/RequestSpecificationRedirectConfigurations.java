@@ -1,6 +1,7 @@
 package net.serenitybdd.rest.decorators.request;
 
 import io.restassured.internal.RedirectSpecificationImpl;
+import io.restassured.internal.http.exchange.RedirectSettings;
 import io.restassured.internal.RequestSpecificationImpl;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.RedirectSpecification;
@@ -24,15 +25,15 @@ abstract class RequestSpecificationRedirectConfigurations extends RequestSpecifi
 
     @Override
     public RedirectSpecification redirects() {
-        return new RedirectSpecificationImpl(this, httpClientParams());
+        return new RedirectSpecificationImpl(this, redirectOverrides());
     }
 
-    protected Map<String, Object> httpClientParams() {
+    protected RedirectSettings.Overrides redirectOverrides() {
         try {
-            return (Map<String, Object>) this.helper.getValueFrom("httpClientParams");
+            return (RedirectSettings.Overrides) this.helper.getValueFrom("redirects");
         } catch (Exception e) {
             throw new IllegalStateException
-                    ("Can not get httpClientParams from request, SerenityRest can work incorrectly");
+                    ("Can not get redirects from request, SerenityRest can work incorrectly");
         }
     }
 }

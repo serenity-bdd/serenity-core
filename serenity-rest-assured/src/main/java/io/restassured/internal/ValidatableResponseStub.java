@@ -128,21 +128,6 @@ public class ValidatableResponseStub implements ValidatableResponse {
     }
 
     @Override
-    public ValidatableResponse root(String rootPath, List<Argument> arguments) {
-        return null;
-    }
-
-    @Override
-    public ValidatableResponse root(String rootPath) {
-        return this;
-    }
-
-    @Override
-    public ValidatableResponse noRoot() {
-        return this;
-    }
-
-    @Override
     public ValidatableResponse noRootPath() {
         return this;
     }
@@ -153,27 +138,12 @@ public class ValidatableResponseStub implements ValidatableResponse {
     }
 
     @Override
-    public ValidatableResponse appendRoot(String pathToAppend) {
-        return this;
-    }
-
-    @Override
     public ValidatableResponse appendRootPath(String pathToAppend, List<Argument> arguments) {
         return this;
     }
 
     @Override
-    public ValidatableResponse appendRoot(String pathToAppend, List<Argument> arguments) {
-        return this;
-    }
-
-    @Override
     public ValidatableResponse detachRootPath(String pathToDetach) {
-        return this;
-    }
-
-    @Override
-    public ValidatableResponse detachRoot(String pathToDetach) {
         return this;
     }
 
@@ -249,21 +219,21 @@ public class ValidatableResponseStub implements ValidatableResponse {
 
     @Override
     public ValidatableResponseLogSpec<ValidatableResponse, Response> log() {
-        return new ValidatableResponseImpl("",null,null,null,null,null);
+        return new ValidatableResponseImpl(null,null,null,null,null,null);
     }
 
     @Override
     public ValidatableResponse time(Matcher<Long> matcher) {
-        return new ValidatableResponseImpl("",null,null,null,null,null);
+        return new ValidatableResponseImpl(null,null,null,null,null,null);
     }
 
     @Override
     public ValidatableResponse time(Matcher<Long> matcher, TimeUnit timeUnit) {
-        return new ValidatableResponseImpl("",null,null,null,null,null);
+        return new ValidatableResponseImpl(null,null,null,null,null,null);
     }
 
     @Override
     public ValidatableResponse onFailMessage(String s) {
-        return new ValidatableResponseImpl("",null,null,null,null,null);
+        return new ValidatableResponseImpl(null,null,null,null,null,null);
     }
 }

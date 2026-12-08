@@ -302,6 +302,11 @@ public class RequestSpecificationStub implements RequestSpecification {
     }
 
     @Override
+    public RequestSpecification multiPart(final String controlName, final byte[] bytes) {
+        return this;
+    }
+
+    @Override
     public RequestSpecification multiPart(final String controlName, final String fileName, final byte[] bytes) {
         return this;
     }

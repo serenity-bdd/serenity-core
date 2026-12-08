@@ -206,8 +206,8 @@ public class WhenInteractingWithAnAPIUsingScreenplay {
 
     @Test
     public void question_via_query_param() {
-        // Clear any Host header set for other tests so external services receive correct Host
-        RestDefaults.setDefaultRequestSpecification(new RequestSpecBuilder().setRelaxedHTTPSValidation().build());
+        // Reset the defaults, but keep the Host header: the recorded WireMock stubs only match Host: reqres.in
+        RestDefaults.setDefaultRequestSpecification(getDefaultRequestSpecBuilder().build());
 
         sam.should(
                 seeThat(TheUser.totalPagesForPage(2), equalTo(2))

@@ -140,21 +140,6 @@ public class ResponseSpecificationStub implements ResponseSpecification {
     }
 
     @Override
-    public ResponseSpecification root(final String rootPath, final List<Argument> arguments) {
-        return this;
-    }
-
-    @Override
-    public ResponseSpecification root(final String rootPath) {
-        return this;
-    }
-
-    @Override
-    public ResponseSpecification noRoot() {
-        return this;
-    }
-
-    @Override
     public ResponseSpecification appendRootPath(String pathToAppend) {
         return this;
     }
@@ -170,22 +155,7 @@ public class ResponseSpecificationStub implements ResponseSpecification {
     }
 
     @Override
-    public ResponseSpecification appendRoot(final String pathToAppend) {
-        return this;
-    }
-
-    @Override
     public ResponseSpecification detachRootPath(String pathToDetach) {
-        return this;
-    }
-
-    @Override
-    public ResponseSpecification appendRoot(final String pathToAppend, final List<Argument> arguments) {
-        return this;
-    }
-
-    @Override
-    public ResponseSpecification detachRoot(final String pathToDetach) {
         return this;
     }
 

@@ -11,7 +11,6 @@ import net.serenitybdd.core.Serenity;
 import net.serenitybdd.model.rest.RestMethod;
 import net.serenitybdd.rest.stubs.ResponseStub;
 import net.serenitybdd.rest.utils.RestExecutionHelper;
-import org.apache.http.client.HttpClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -443,11 +442,6 @@ public abstract class RequestSpecificationDecorated
     @Override
     public <T> T getBody() {
         return (T) core.getBody();
-    }
-
-    @Override
-    public HttpClient getHttpClient() {
-        return core.getHttpClient();
     }
 
     @Override

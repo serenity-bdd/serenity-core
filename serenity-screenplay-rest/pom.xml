@@ -24,6 +24,15 @@
                     </archive>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- REST Assured 7 uses the JDK HttpClient, which refuses to send a Host header
+                         unless explicitly allowed. The tests send Host so recorded WireMock stubs match. -->
+                    <argLine>-Djdk.httpclient.allowRestrictedHeaders=host</argLine>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
     <dependencies>

@@ -72,12 +72,12 @@
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-all</artifactId>
-            <version>4.2.1.Final</version>
+            <version>4.2.22.Final</version>
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
-            <version>1.85</version>
+            <version>1.87</version>
         </dependency>
         <dependency>
             <groupId>org.opentest4j</groupId>

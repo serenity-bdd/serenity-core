@@ -63,7 +63,7 @@
         <commons.net.version>3.13.0</commons.net.version>
         <commons.codec.version>1.23.0</commons.codec.version>
         <freemarker.version>2.3.35</freemarker.version>
-        <selenium.version>4.52.0</selenium.version>
+        <selenium.version>4.54.0</selenium.version>
         <htmlunit.driver.version>4.54.0</htmlunit.driver.version>
         <jsonassert.version>1.5.3</jsonassert.version>
         <jsoup.version>1.24.1</jsoup.version>
@@ -101,12 +101,12 @@
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-handler</artifactId>
-                <version>4.2.17.Final</version>
+                <version>4.2.22.Final</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.httpcomponents.client5</groupId>
                 <artifactId>httpclient5</artifactId>
-                <version>5.6.3</version>
+                <version>5.6.5</version>
             </dependency>
             <!-- Testing libraries -->
             <dependency>
@@ -190,7 +190,7 @@
             <dependency>
                 <groupId>net.java.dev.jna</groupId>
                 <artifactId>jna</artifactId>
-                <version>5.18.1</version>
+                <version>5.19.1</version>
             </dependency>
             <dependency>
                 <groupId>net.bytebuddy</groupId>
@@ -201,7 +201,7 @@
             <dependency>
                 <groupId>org.objenesis</groupId>
                 <artifactId>objenesis</artifactId>
-                <version>3.4</version>
+                <version>3.6</version>
             </dependency>
             <dependency>
                 <groupId>org.freemarker</groupId>
@@ -239,7 +239,7 @@
             <dependency>
                 <groupId>dnsjava</groupId>
                 <artifactId>dnsjava</artifactId>
-                <version>3.6.4</version>
+                <version>3.7.1</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>

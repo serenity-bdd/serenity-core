@@ -13,6 +13,7 @@ import net.thucydides.core.util.ExtendedTemporaryFolder;
 import net.thucydides.core.webdriver.ThucydidesWebDriverSupport;
 import net.thucydides.model.ThucydidesSystemProperty;
 import net.thucydides.model.configuration.SystemPropertiesConfiguration;
+import net.thucydides.model.domain.DataTable;
 import net.thucydides.model.domain.TestOutcome;
 import net.thucydides.model.domain.TestResult;
 import net.thucydides.model.domain.TestStep;
@@ -1335,6 +1336,52 @@ public class WhenRecordingStepExecutionResults {
         assertThat(testOutcome.getTestSteps().get(2).getResult(), is(TestResult.SUCCESS));
     }
 
+
+    @Test
+    public void an_ignored_data_driven_scenario_should_not_mark_its_executed_steps_as_ignored() {
+        // Mirrors a Scenario Outline with tagged Examples: the outcome is data-driven
+        StepEventBus.getParallelEventBus().testSuiteStarted(MyTestCase.class);
+        StepEventBus.getParallelEventBus().testStarted("app_should_work");
+
+        DataTable examples = DataTable.withHeaders(java.util.Arrays.asList("a", "b"))
+                .andRows(java.util.Arrays.asList(
+                        java.util.Arrays.<Object>asList("1", "2"),
+                        java.util.Arrays.<Object>asList("3", "4")))
+                .build();
+        StepEventBus.getParallelEventBus().useExamplesFrom(examples);
+
+        FlatScenarioSteps steps = stepFactory.getSharedStepLibraryFor(FlatScenarioSteps.class);
+        StepEventBus.getParallelEventBus().exampleStarted(java.util.Collections.singletonMap("a", "1"));
+        steps.step_one();
+        StepEventBus.getParallelEventBus().testIgnored();
+        StepEventBus.getParallelEventBus().exampleFinished();
+        StepEventBus.getParallelEventBus().testFinished(testOutcome);
+
+        TestOutcome outcome = stepListener.getTestOutcomes().get(0);
+
+        assertThat(outcome.isDataDriven(), is(true));
+        assertThat(outcome.getResult(), is(TestResult.IGNORED));
+        // The ignore must not be pushed down onto the steps: they ran, and would otherwise be reported as skipped/ignored
+        assertThat(outcome.getTestSteps().get(0).getResult(), is(TestResult.SUCCESS));
+    }
+
+    @Test
+    public void an_ignored_scenario_should_not_mark_the_steps_that_follow_as_ignored() {
+        StepEventBus.getParallelEventBus().testSuiteStarted(MyTestCase.class);
+        StepEventBus.getParallelEventBus().testStarted("app_should_work");
+
+        FlatScenarioSteps steps = stepFactory.getSharedStepLibraryFor(FlatScenarioSteps.class);
+        steps.step_one();
+        steps.step_two();
+        StepEventBus.getParallelEventBus().testIgnored();
+        StepEventBus.getParallelEventBus().testFinished(testOutcome);
+
+        TestOutcome outcome = stepListener.getTestOutcomes().get(0);
+
+        assertThat(outcome.getResult(), is(TestResult.IGNORED));
+        assertThat(outcome.getTestSteps().get(0).getResult(), is(TestResult.SUCCESS));
+        assertThat(outcome.getTestSteps().get(1).getResult(), is(TestResult.SUCCESS));
+    }
 
     @Test
     public void steps_with_failing_nested_steps_should_record_the_step_failure() {

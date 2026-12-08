@@ -719,8 +719,8 @@ public class BaseStepListener implements StepListener, StepPublisher {
                 getCurrentTestOutcome().setResult(IGNORED);
             }
         } else {
+            // Only the test result is ignored: steps following an ignored step must still run normally
             getCurrentTestOutcome().setResult(IGNORED);
-            getCurrentTestOutcome().updateTopLevelStepResultsTo(IGNORED);
         }
 
     }

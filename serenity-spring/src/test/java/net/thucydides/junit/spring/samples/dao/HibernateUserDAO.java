@@ -2,31 +2,35 @@ package net.thucydides.junit.spring.samples.dao;
 
 import net.thucydides.junit.spring.samples.domain.User;
 import org.hibernate.SessionFactory;
-import org.springframework.orm.hibernate5.HibernateTemplate;
 
 import java.util.List;
 
+/**
+ * Sample DAO written directly against the Hibernate SessionFactory.
+ * (Spring 7 no longer provides HibernateTemplate / the hibernate5 support package.)
+ */
 public class HibernateUserDAO implements UserDAO {
 
-	private HibernateTemplate hibernateTemplate;
+    private SessionFactory sessionFactory;
 
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		this.hibernateTemplate = new HibernateTemplate(sessionFactory);
-	}
+    public void setSessionFactory(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
 
-	public void save(User user) {
-		hibernateTemplate.saveOrUpdate(user);
-	}
+    public void save(User user) {
+        sessionFactory.getCurrentSession().saveOrUpdate(user);
+    }
 
-	public List<User> findAll() {
-		return (List<User>) hibernateTemplate.find("from User");
-	}
+    @SuppressWarnings("unchecked")
+    public List<User> findAll() {
+        return (List<User>) sessionFactory.getCurrentSession().createQuery("from User").list();
+    }
 
     public void remove(User user) {
-        hibernateTemplate.delete(user);
+        sessionFactory.getCurrentSession().delete(user);
     }
 
     public User findById(String id) {
-        return (User) hibernateTemplate.load(User.class, id);
+        return (User) sessionFactory.getCurrentSession().load(User.class, id);
     }
 }

@@ -452,10 +452,18 @@ Serenity supports parallel test execution:
 
 ## Key Dependencies
 
+Exact versions are set as properties in the root `pom.xml` (for example `selenium.version`, `cucumber.version`); check there rather than relying on this list.
+
 **Core:**
-- Selenium WebDriver 4.38.0
-- JUnit 4 / JUnit 5
-- Cucumber 7.31.0
+- Java 17 (minimum)
+- Selenium WebDriver 4.54.0
+- JUnit 4 / JUnit 5 (Jupiter 6.1)
+- Cucumber 8.1.0
+
+**Integrations:**
+- REST Assured 7.0 (`serenity-rest-assured`; uses the JDK HTTP client, so setting a `Host` header needs `-Djdk.httpclient.allowRestrictedHeaders=host`)
+- Spring Framework 7.1 and Spring Boot 4.2 test support (`serenity-spring`; `@Resource` injection requires `jakarta.annotation.Resource`)
+- Appium java-client 10.1.1 (version 11 no longer extends `RemoteWebDriver`, so it is not yet supported)
 
 **Utilities:**
 - Guava (collections, utilities)

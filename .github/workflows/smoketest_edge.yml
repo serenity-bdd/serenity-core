@@ -2,6 +2,9 @@ name: Smoke Tests (Edge)
 
 on: [push]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest

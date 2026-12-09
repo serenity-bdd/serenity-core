@@ -20,7 +20,8 @@ on:
 
 jobs:
   release-check:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, which Playwright 1.52.0 does not support.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
 
     steps:

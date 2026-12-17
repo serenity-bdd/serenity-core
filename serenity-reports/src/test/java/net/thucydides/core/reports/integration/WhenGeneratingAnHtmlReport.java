@@ -9,6 +9,9 @@ import net.thucydides.model.reports.TestOutcomes;
 import net.thucydides.model.screenshots.ScreenshotAndHtmlSource;
 import net.thucydides.model.util.FileSystemUtils;
 import org.apache.commons.io.FileUtils;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -133,6 +136,43 @@ public class WhenGeneratingAnHtmlReport extends AbstractReportGenerationTest {
 
         assertThat(screenshotReport, anExistingFile());
 
+    }
+
+    @Test
+    public void thumbnails_should_link_to_the_matching_image_in_the_gallery() throws Exception {
+        TestOutcome outcome = TestOutcome.forTest("should_do_this", SomeTestScenario.class);
+        TestStep parent = TestStepFactory.successfulTestStepCalled("Parent");
+        parent.addScreenshot(new ScreenshotAndHtmlSource(new File(outputDirectory, "google_page_1.png")));
+        parent.addScreenshot(new ScreenshotAndHtmlSource(new File(outputDirectory, "google_page_2.png")));
+        TestStep child = TestStepFactory.successfulTestStepCalled("Child");
+        child.addScreenshot(new ScreenshotAndHtmlSource(new File(outputDirectory, "google_page_3.png")));
+        parent.addChildStep(child);
+        outcome.recordStep(parent);
+        recordStepWithScreenshot(outcome, "Next step", "wikipedia.png");
+
+        File report = reporter.generateReportFor(outcome);
+        Elements slides = Jsoup.parse(withSuffix(report, "_screenshots"), "UTF-8").select(".swiper-slide img");
+        Elements thumbnails = Jsoup.parse(report, "UTF-8").select("a[href*=screenshot=] img");
+        assertThat(thumbnails.size(), is(4));
+        for (Element thumbnail : thumbnails) {
+            String link = thumbnail.parent().attr("href");
+            int index = Integer.parseInt(link.substring(link.lastIndexOf('=') + 1));
+            assertThat(slides.get(index).attr("src"), is(thumbnail.attr("src")));
+        }
+    }
+
+    @Test
+    public void steps_that_share_a_capture_should_link_to_their_own_gallery_captions() throws Exception {
+        TestOutcome outcome = TestOutcome.forTest("should_do_this", SomeTestScenario.class);
+        ScreenshotAndHtmlSource capture = new ScreenshotAndHtmlSource(new File(outputDirectory, "google_page_1.png"));
+        outcome.recordStep(TestStepFactory.successfulTestStepCalled("First").addScreenshot(capture));
+        outcome.recordStep(TestStepFactory.successfulTestStepCalled("Second").addScreenshot(capture));
+
+        File report = reporter.generateReportFor(outcome);
+        Elements thumbnails = Jsoup.parse(report, "UTF-8").select("a[href*=screenshot=] img");
+        assertThat(thumbnails.size(), is(2));
+        assertThat(thumbnails.get(0).parent().attr("href"), endsWith("?screenshot=0"));
+        assertThat(thumbnails.get(1).parent().attr("href"), endsWith("?screenshot=1"));
     }
 
     @Test

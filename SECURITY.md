@@ -13,11 +13,11 @@ Older versions may not receive security patches. Users are encouraged to stay up
 
 If you discover a security vulnerability in Serenity BDD, **please do not create a public GitHub issue**.
 
-Instead, report it securely via the **Tidelift coordinated disclosure process**:
+Instead, report it privately via **GitHub private vulnerability reporting**:
 
-👉 **https://tidelift.com/security**
+👉 **https://github.com/serenity-bdd/serenity-core/security/advisories/new**
 
-Tidelift will work with the project maintainers to:
+The project maintainers will:
 - Review the report
 - Coordinate the fix
 - Manage a responsible disclosure process
@@ -40,5 +40,5 @@ We appreciate all responsible security research.
 When a vulnerability is confirmed:
 1. A fix will be developed privately.
 2. A patched release will be published to Maven Central.
-3. A security advisory will be issued (via GitHub Security Advisories and/or Tidelift).
+3. A security advisory will be issued (via GitHub Security Advisories).
 4. Users will be encouraged to upgrade.

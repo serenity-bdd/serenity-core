@@ -32,6 +32,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static net.thucydides.model.ThucydidesSystemProperty.SERENITY_REPORT_SHOW_EXAMPLE_TABLES;
@@ -100,7 +101,11 @@ public class HtmlAcceptanceTestReporter extends HtmlReporter implements Acceptan
         addTestOutcomeToContext(storedTestOutcome, context);
 
         if (containsScreenshots(storedTestOutcome)) {
-            generateScreenshotReportsFor(storedTestOutcome);
+            List<Screenshot> screenshots = storedTestOutcome.getStepScreenshots().stream()
+                    .sorted(Comparator.comparing(Screenshot::getTimestamp))
+                    .collect(Collectors.toList());
+            context.put("screenshotLink", screenshotLinks(storedTestOutcome.getScreenshotReportName(), screenshots));
+            generateScreenshotReportsFor(storedTestOutcome, screenshots);
         }
 
         addFormattersToContext(context);
@@ -245,14 +250,28 @@ public class HtmlAcceptanceTestReporter extends HtmlReporter implements Acceptan
         context.put("buildNumber", versionProvider.getBuildNumberText());
     }
 
-    private void generateScreenshotReportsFor(final TestOutcome testOutcome) throws IOException {
+    private Function<Screenshot, String> screenshotLinks(String reportName, List<Screenshot> slides) {
+        record Capture(String filename, long timestamp) {}
+        Map<Screenshot, Integer> bySlide = new HashMap<>();
+        Map<Capture, Integer> byCapture = new HashMap<>();
+        for (int i = 0; i < slides.size(); i++) {
+            Screenshot slide = slides.get(i);
+            bySlide.putIfAbsent(slide, i);
+            byCapture.putIfAbsent(new Capture(slide.getFilename(), slide.getTimestamp()), i);
+        }
+        return thumbnail -> {
+            Integer index = bySlide.get(thumbnail);
+            if (index == null) {
+                // A parent can replace a child slide's caption while retaining the same capture.
+                index = byCapture.get(new Capture(thumbnail.getFilename(), thumbnail.getTimestamp()));
+            }
+            return index == null ? thumbnail.getFilename() : reportName + ".html?screenshot=" + index;
+        };
+    }
+
+    private void generateScreenshotReportsFor(final TestOutcome testOutcome, List<Screenshot> screenshots) throws IOException {
 
         Preconditions.checkNotNull(getOutputDirectory());
-
-        List<Screenshot> screenshots = testOutcome.getStepScreenshots()
-                .stream()
-                .sorted(Comparator.comparing(Screenshot::getTimestamp))
-                .collect(Collectors.toList());
 
         String screenshotReport = testOutcome.getReportName() + "_screenshots.html";
 

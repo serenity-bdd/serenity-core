@@ -387,7 +387,6 @@
 
             <#-- STEPS BREAKDOWN-->
             <#assign level = 1>
-            <#assign screenshotCount = 0>
             <#macro write_step(step, step_number)>
                 <@step_details step=step step_number=step_number level=level/>
                 <#if step.isAGroup()>
@@ -548,7 +547,7 @@
                     <#if testOutcome.hasScreenshots()>
                         <td width="160" class="${step.result}-text">
                             <#if step.hasMultipleScreenshots() >
-                                <a href="${relativeLink!}${testOutcome.screenshotReportName}.html?screenshot=${screenshotCount}">
+                                <a href="${relativeLink!}${screenshotLink.apply(step.earliestScreenshot)}">
                                     <img src="${step.earliestScreenshot.filename}"
                                          href="${step.earliestScreenshot.filename}"
                                          class="screenshot"
@@ -558,18 +557,12 @@
                             </#if>
 
                             <#if step.latestScreenshot?has_content>
-                                <#assign actualScreenshotCount = screenshotCount + step.actualScreenshotCount />
-                                <a href="${relativeLink!}${testOutcome.screenshotReportName}.html?screenshot=${actualScreenshotCount}">
+                                <a href="${relativeLink!}${screenshotLink.apply(step.latestScreenshot)}">
                                     <img src="${step.latestScreenshot.filename}"
                                          href="${step.latestScreenshot.filename}"
                                          class="screenshot"
                                          width="48" height="48"/>
                                 </a>
-                                <#if step.hasChildren()>
-                                    <#assign screenshotCount = screenshotCount + 1 />
-                                <#else>
-                                    <#assign screenshotCount = screenshotCount + step.screenshotCount />
-                                </#if>
                             </#if>
                         </td>
                     </#if>

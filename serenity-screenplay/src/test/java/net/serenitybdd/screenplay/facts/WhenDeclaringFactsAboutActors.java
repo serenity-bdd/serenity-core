@@ -149,7 +149,7 @@ public class WhenDeclaringFactsAboutActors {
         TestOutcome testOutcome = StepEventBus.getParallelEventBus().getBaseStepListener().latestTestOutcome().get();
 
         assertThat(testOutcome.getActors()).isNotEmpty();
-        assertThat(testOutcome.getActors().size() == 1);
+        assertThat(testOutcome.getActors()).hasSize(1);
 
         CastMember castMember = testOutcome.getActors().get(0);
 

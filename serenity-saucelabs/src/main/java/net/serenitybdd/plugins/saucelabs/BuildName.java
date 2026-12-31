@@ -7,7 +7,7 @@ import static net.thucydides.model.ThucydidesSystemProperty.SERENITY_PROJECT_NAM
 
 public class BuildName {
 
-    private static final String buildTimeStamp = LocalDateTime.now().toString("yyyy-MM-dd hh:mm");
+    private static final String buildTimeStamp = LocalDateTime.now().toString("yyyy-MM-dd HH:mm");
 
     public static String from(EnvironmentVariables environmentVariables) {
         String projectName = SERENITY_PROJECT_NAME.from(environmentVariables, "Serenity BDD Test Suite");

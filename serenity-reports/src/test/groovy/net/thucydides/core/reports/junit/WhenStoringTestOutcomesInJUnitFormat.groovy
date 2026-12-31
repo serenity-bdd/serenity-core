@@ -72,6 +72,25 @@ class WhenStoringTestOutcomesInJUnitFormat extends Specification {
             junitXMLReport.contains '<testcase classname="net.thucydides.core.reports.junit.WhenStoringTestOutcomesInJUnitFormat$SomeTestScenario" name="Should do this"/>'
     }
 
+    def "JUnit XML report should record the start time in the ISO 8601 24 hour format"() {
+        given:
+            def testOutcome = TestOutcome.forTest("should_do_this", SomeTestScenario.class)
+            testOutcome.startTime = startTime
+
+            def testOutcomes = TestOutcomes.of([testOutcome])
+        when:
+            reporter.generateReportsFor(testOutcomes)
+
+            def junitXMLReport = new File(outputDirectory.getAbsolutePath(), outputDirectory.list()[0]).text
+        then:
+            junitXMLReport.contains " timestamp=\"$expectedTimestamp\""
+        where:
+            startTime                                    | expectedTimestamp
+            FIRST_OF_JANUARY                             | "2013-01-01T00:00:00"
+            FIRST_OF_JANUARY.withHour(12)                | "2013-01-01T12:00:00"
+            FIRST_OF_JANUARY.withHour(15).withMinute(30) | "2013-01-01T15:30:00"
+    }
+
     def "JUnit XML report should handle multiple test results in a test suite"() {
         given:
             def testOutcome1 = TestOutcome.forTest("should_do_this", SomeTestScenario.class)
